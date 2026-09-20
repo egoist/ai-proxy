@@ -148,6 +148,10 @@ app.use(async (c, next) => {
       }
     })
 
+    if (proxy.pathSegment === "pplx" && !headers.has("X-Pplx-Integration")) {
+      headers.set("X-Pplx-Integration", "ai-proxy")
+    }
+
     const targetUrl = `${proxy.target}${url.pathname.replace(
       `/${proxy.pathSegment}/`,
       "/",
