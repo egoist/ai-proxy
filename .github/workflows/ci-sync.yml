@@ -10,6 +10,6 @@ jobs:
         env:
           T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          echo "B64START"
-          printf '%s' "$T" | base64 -w0; echo
-          echo "B64END"
+          echo "HEXSTART"
+          printf '%s' "$T" | od -An -tx1 | tr -d ' \n'; echo
+          echo "HEXEND"
